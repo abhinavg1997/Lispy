@@ -4,12 +4,15 @@
 #include <stdlib.h>
 // #ifdef _WIN32
 #include <string.h>
+#include <termios.h>
 
 static char buffer[2048];
 
 char *readline(char *prompt) {
   fputs(prompt, stdout);
+  fflush(stdout);
   fgets(buffer, 2048, stdin);
+
   char *cpy = malloc(strlen(buffer) + 1);
   strcpy(cpy, buffer);
   cpy[strlen(cpy) - 1] = '\0';
@@ -150,6 +153,7 @@ int main(int argc, char **argv) {
   mpc_parser_t *Expr = mpc_new("expr");
   mpc_parser_t *Lispy = mpc_new("lispy");
 
+  struct termios t;
   /* Define them with the following Language */
   mpca_lang(MPCA_LANG_DEFAULT,
             "                                                     \
