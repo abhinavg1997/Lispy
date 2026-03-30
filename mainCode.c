@@ -2,7 +2,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
-#ifdef _WIN32
+// #ifdef _WIN32
 #include <string.h>
 
 static char buffer[2048];
@@ -17,9 +17,11 @@ char *readline(char *prompt) {
 }
 void add_history(char *unused) {}
 
+/*
 #else
 #include <editline/readline.h>
 #endif
+*/
 
 // enum definitions
 // 1. Lisp value types:
@@ -160,7 +162,6 @@ int main(int argc, char **argv) {
   ",
             Number, Symbol, Sexpr, Qexpr, Expr, Lispy);
   puts("Lispy Version 0.0.0.0.1");
-  puts("Press Ctrl+c to Exit\n");
   /* Initialize an environment*/
   lenv *e = lenv_new();
   lenv_add_builtins(e);
@@ -170,7 +171,7 @@ int main(int argc, char **argv) {
   while (1) {
 
     /* Output our prompt and get input */
-    char *input = readline("lispy> ");
+    char *input = readline("lispy>");
 
     /* Add input to history */
     add_history(input);
